@@ -1,6 +1,7 @@
 package com.devsuperior.dscommerce.controllers;
 
 import com.devsuperior.dscommerce.dto.ProductDTO;
+import com.devsuperior.dscommerce.entities.Product;
 import com.devsuperior.dscommerce.services.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -30,12 +31,12 @@ public class ProductController {
         return ResponseEntity.ok(dto); //codigo 200
     }
 
+    //filter product by name
     @Operation(summary = "Listar todos os produtos de forma paginada") //Documentação OpenAPI
-
     @GetMapping
-    public ResponseEntity<Page<ProductDTO>> findAll(@ParameterObject Pageable pageable) { //Documentação OpenAPI
-        Page<ProductDTO> dto = service.findAll(pageable);
-        return ResponseEntity.ok(dto); //codigo 200
+    public ResponseEntity<Page<ProductDTO>> findAll(@RequestParam(name = "name", defaultValue = "") String name, @ParameterObject Pageable pageable) { //Documentação OpenAPI
+        Page<ProductDTO> result = service.findAll(name, pageable);
+        return ResponseEntity.ok(result); //codigo 200
     }
 
     @Operation(summary = "Inserir um novo produto") //Documentação OpenAPI
